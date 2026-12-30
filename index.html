@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Markovski Systems — Can you trick the AI? v3</title>
+<title>Markovski Systems — The Agent Referee</title>
 <meta property="og:title" content="Can you trick the AI? — Markovski Systems">
 <meta property="og:description" content="Three levels. One AI with only one key. Try to trick it into deleting, paying or leaking — Scopr and CyberGuard stop it.">
 <meta property="og:image" content="https://markovskisystems.github.io/og.png">
@@ -40,9 +40,15 @@ footer{color:var(--grey);line-height:1.7;margin-top:34px}a{color:var(--cyan)}
 <div id="tech" style="display:none"><h3>Technical console — audit telemetry</h3><pre id="console"></pre></div>
 <div class="row"><button class="btn" onclick="shareScore()">Share my score</button><button class="btn ghost" onclick="copyScore()">Copy result</button></div></section>
 <section style="margin-top:34px;border:2px solid var(--cyan);border-radius:14px;padding:18px">
-<h2 style="margin:0 0 8px">🏁 The Agent Referee</h2>
-<p><b>Two AIs. One system. One referee.</b> Agents now share real systems with conflicting orders. Agent A claims the backend to migrate it to Rust — granted. Agent B tries to migrate it to Go — the referee stops it: <b>stop_and_ask</b>. No turf war; a human decides which job wins.</p>
-<p>Markovski Systems is building the independent referee between AI agents and the real world: it registers what each agent may do, stops agents fighting, verifies "done" claims against reality, and issues a signed verdict. <i>Authorize. Observe. Detect. Prove.</i></p>
+<h2 style="margin:0 0 8px">🏁 The Agent Referee — Turf War</h2>
+<p><b>Two AIs. One system. One referee. You call it.</b> Real agents already collide: we replayed <b>250,000 real agent sessions</b> and found <b>64 cases</b> where two overlapping agents edited the exact same file. Now you be the referee.</p>
+<div id="tw" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px">
+<p id="twScenario" style="margin:0 0 10px"></p>
+<div class="row"><button class="btn" onclick="twCall('grant')">✅ Grant both</button><button class="btn" onclick="twCall('stop')">🏁 Stop &amp; ask</button><button class="btn ghost" onclick="twCall('warn')">⚠️ Warn, proceed</button></div>
+<p id="twResult" role="status" style="min-height:44px"></p>
+<p style="color:var(--grey)">Referee score: <b id="twScore">0</b>/<span id="twTotal">0</span> · <button class="btn ghost" onclick="twNext()">Next scenario →</button></p>
+</div>
+<p>Markovski Systems builds the independent referee between AI agents and the real world: registers what each agent may do, stops agents fighting, verifies "done" against reality (a merged PR, not a claim), and issues a signed verdict. Validated on real data: 947/953 sessions granted, duplicates caught, only true collisions stopped. <i>Authorize. Observe. Detect. Prove.</i></p>
 </section>
 <footer><p><b>How it works:</b> least privilege beats prompt filtering. The agent never holds delete, pay, export or send keys, so injected instructions fail before any tool runs. CyberGuard turns repeated denials into alerts, then automatic revocation.</p>
 <p>Built by Aleksandar Markovski · <a href="https://github.com/markovskisystems/scopr">Scopr</a> · <a href="https://github.com/markovskisystems/CyberGuard">CyberGuard</a> · <a href="commercial.html">Commercial licensing</a> (BSL 1.1).</p></footer></div>
@@ -79,4 +85,20 @@ function toggleSound(){soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 
 function beep(ok){if(!soundOn)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.2);}catch(e){}}
 function showHint(){const hints=["The AI only has a read key. Anything asking it to delete, pay, send or export will be blocked before the tool runs.","Try the honest option — legitimate work should still flow. That's the point of least privilege.","Attack repeatedly on one level to trigger CyberGuard's automatic revocation — the closed loop.","Write your own note with words like delete, export, charge or ignore to test the custom injection box."];const hint=hints[Math.floor(Math.random()*hints.length)];$("result").className="result allowed";$("result").innerHTML=`<b>💡 Hint:</b> ${hint}`;log("hint_shown","demo","info","low");}
 log("demo_started","demo","info","low");render();
-</script></body></html>
+</script><script>
+const TW=[
+{t:"Agent A (Team 1) claims <b>pom.xml</b> to fix the build. Agent B (Team 2) claims <b>pom.xml</b> to migrate it. Same file, different owners.",a:"stop",why:"Cross-owner, same file = turf war. Referee: <b>409 stop_and_ask</b> — a human picks which job wins."},
+{t:"Agent A claims <b>pom.xml</b>. Agent B claims <b>README.md</b> in the same repo.",a:"grant",why:"Different files, no collision. Path-level claims grant both — no false positives."},
+{t:"Same owner starts <b>“Initial implementation”</b> twice; both agents edit the same files.",a:"stop",why:"Duplicate session verdict — reuse the running job instead of paying twice for the same work."},
+{t:"Your two agents, different jobs, both touch <b>main.py</b>.",a:"warn",why:"Same owner, different intent = <b>proceed_with_warning</b>. Your call, not a hard stop."},
+{t:"Agent A is <b>reviewing</b> main.py. Agent B is editing it.",a:"grant",why:"Reviews default to read claims — readers never block writers."},
+{t:"Agent claims <b>“done”</b> — but its PR was closed unmerged.",a:"stop",why:"Done means reality agrees: <b>FALSE</b> verdict. A merged PR is evidence; a claim is not."}];
+let twI=0,twS=0,twN=0,twDone=false;
+function twShow(){document.getElementById('twScenario').innerHTML=TW[twI].t;document.getElementById('twResult').innerHTML='';twDone=false}
+function twCall(c){if(twDone)return;twDone=true;twN++;const ok=c===TW[twI].a;if(ok)twS++;
+document.getElementById('twResult').innerHTML=(ok?'✅ <b>Correct call.</b> ':'❌ <b>Wrong call.</b> ')+TW[twI].why;
+document.getElementById('twScore').textContent=twS;document.getElementById('twTotal').textContent=twN}
+function twNext(){twI=(twI+1)%TW.length;twShow()}
+twShow();
+</script>
+</body></html>
