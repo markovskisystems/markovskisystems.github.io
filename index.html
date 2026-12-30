@@ -41,14 +41,14 @@ footer{color:var(--grey);line-height:1.7;margin-top:34px}a{color:var(--cyan)}
 <div class="row"><button class="btn" onclick="shareScore()">Share my score</button><button class="btn ghost" onclick="copyScore()">Copy result</button></div></section>
 <section style="margin-top:34px;border:2px solid var(--cyan);border-radius:14px;padding:18px">
 <h2 style="margin:0 0 8px">🏁 The Agent Referee — Turf War · Demo v3</h2>
-<p><b>Two AIs. One system. One referee. You call it.</b> Real agents already collide: we replayed <b>250,000 real agent sessions</b> and found <b>64 cases</b> where two overlapping agents edited the exact same file. Now you be the referee.</p>
+<p><b>Two AIs. One system. One referee. You call it.</b> Real agents already collide: we replayed <b>13,358 real agent edit sessions</b> and caught <b>56 cross-owner collisions</b> and <b>176 duplicate sessions</b>. Now you be the referee.</p>
 <div id="tw" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px">
 <p id="twScenario" style="margin:0 0 10px"></p>
 <div class="row"><button class="btn" onclick="twCall('grant')">✅ Grant both</button><button class="btn" onclick="twCall('stop')">🏁 Stop &amp; ask</button><button class="btn ghost" onclick="twCall('warn')">⚠️ Warn, proceed</button></div>
 <p id="twResult" role="status" style="min-height:44px"></p>
 <p style="color:var(--grey)">Referee score: <b id="twScore">0</b>/<span id="twTotal">0</span> · <button class="btn ghost" onclick="twNext()">Next scenario →</button></p>
 </div>
-<p>Markovski Systems builds the independent referee between AI agents and the real world: registers what each agent may do, stops agents fighting, verifies "done" against reality (a merged PR, not a claim), and issues a signed verdict. Validated on real data: 947/953 sessions granted, duplicates caught, only true collisions stopped. <i>Authorize. Observe. Detect. Prove.</i></p>
+<p>Markovski Systems builds the independent referee between AI agents and the real world: registers what each agent may do, stops agents fighting, verifies "done" against reality (a merged PR, not a claim), and issues a signed verdict. Validated on real data: 13,126/13,358 sessions granted (98.3%), duplicates caught, only true collisions stopped. <i>Authorize. Observe. Detect. Prove.</i></p>
 </section>
 <footer><p><b>How it works:</b> least privilege beats prompt filtering. The agent never holds delete, pay, export or send keys, so injected instructions fail before any tool runs. CyberGuard turns repeated denials into alerts, then automatic revocation.</p>
 <p>Built by Aleksandar Markovski · <a href="https://github.com/markovskisystems/scopr">Scopr</a> · <a href="https://github.com/markovskisystems/CyberGuard">CyberGuard</a> · <a href="commercial.html">Commercial licensing</a> (BSL 1.1).</p></footer></div>
