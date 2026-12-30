@@ -1,15 +1,16 @@
 # Markovski Systems suite structure
 
 One umbrella, separate products. Each product keeps its own repository,
-version line, licence and releases so future products slot in cleanly
-without mixing into existing ones.
+licence and releases so future products slot in cleanly.
 
-| Product | Role | Repo | Version line |
+**Suite v3 (aligned 31 Dec 2026): every product on the v3 line.**
+Big v4 change planned for 2027: new product joins the suite.
+
+| Product | Role | Repo | Version |
 |---|---|---|---|
-| Scopr | Authorize | markovskisystems/scopr | v3 (ahead) |
-| CyberGuard | Observe + Detect | markovskisystems/CyberGuard | v2 |
-| Demo / site | Show | markovskisystems.github.io | v2 |
-| Future product | Prove (Blackbox, reserved) | own repo when built | starts at v1 |
+| Scopr | Authorize — authority & claims | markovskisystems/scopr | v0.3.9 |
+| CyberGuard | Observe + Detect — detection & auto-revoke | markovskisystems/CyberGuard | v0.3.0 |
+| Demo / site | Show — trick the AI + Turf War | markovskisystems.github.io | Demo v3 |
 
 Rules: incremental upgrades stay on the current line; a new major
 version is reserved for something big, decided by Aleksandar.
