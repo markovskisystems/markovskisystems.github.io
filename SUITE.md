@@ -8,7 +8,7 @@ Big v4 change planned for 2027: **Witnesr** joins the suite as the evidence laye
 
 | Product | Role | Repo | Version |
 |---|---|---|---|
-| Scopr | Authorize — authority & claims | markovskisystems/scopr | v0.3.13 |
+| Scopr | Authorize — authority & claims | markovskisystems/scopr | v0.3.14 |
 | Tripwr | Observe + Detect — detection & auto-revoke | markovskisystems/tripwr | v0.3.2 |
 | Witnesr | Prove — evidence layer | coming in Suite v4 (2027) | — |
 | Demo / site | Show — trick the AI + Turf War | markovskisystems.github.io | Demo v3 |
