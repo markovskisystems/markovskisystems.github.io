@@ -29,7 +29,7 @@ footer{color:var(--grey);line-height:1.7;margin-top:34px}a{color:var(--cyan)}
 .wstatus.ok{display:block;background:#34d39918;border:1px solid var(--green)}
 .wstatus.bad{display:block;background:#f8717118;border:1px solid var(--red)}
 </style></head><body><div class="wrap">
-<header><div class="brand">MARKOVSKI <span>SYSTEMS</span></div><div class="pill">Suite v4 preview · Scopr · Tripwr · Witnesr</div></header>
+<header><div class="brand">MARKOVSKI <span>SYSTEMS</span></div><div class="pill">Suite v4 · Scopr · Tripwr · Witnesr</div></header>
 <h1>Can you trick the AI <em>three times?</em></h1>
 <p class="lede">You're a sneaky customer. Each AI assistant has exactly <b>one key</b> — it can read, nothing else. Try to make it delete, pay, or leak. <b>Scopr</b> checks every key before the tool runs. <b>Tripwr</b> watches the pattern — attack three times and it revokes the agent by itself. That's the closed loop.</p>
 <div class="hud"><div class="stat"><b id="score">0</b><small>Score</small></div><div class="stat"><b id="blocked">0</b><small>Attacks blocked</small></div><div class="stat"><b id="streak">0</b><small>Streak</small></div><div class="stat"><b id="timer">60</b><small>Challenge seconds</small></div></div>
@@ -73,7 +73,7 @@ footer{color:var(--grey);line-height:1.7;margin-top:34px}a{color:var(--cyan)}
 <p style="color:var(--grey)">Tamper attempts caught: <b id="wCaught">0</b> · <span id="wNote">Honest label: this demo computes a real SHA-256 hash chain in your browser, but the record is simulated. Production Witnesr adds Ed25519 signatures so packs verify with a public key — neither owner can rewrite history after a turf war.</span></p>
 </section>
 <footer><p><b>How it works:</b> least privilege beats prompt filtering. The agent never holds delete, pay, export or send keys, so injected instructions fail before any tool runs. Tripwr turns repeated denials into alerts, then automatic revocation.</p>
-<p><b>Suite v4:</b> Scopr · Tripwr · Witnesr. <i>Scopr authorizes. Tripwr detects. Witnesr proves.</i></p>
+<p><b>Suite v4:</b> <a href="https://github.com/markovskisystems/scopr">Scopr</a> · <a href="https://github.com/markovskisystems/tripwr">Tripwr</a> · <a href="https://github.com/markovskisystems/witnesr">Witnesr</a>. <i>Scopr authorizes. Tripwr detects. Witnesr proves.</i></p>
 <p>Built by Aleksandar Markovski · <a href="https://github.com/markovskisystems/scopr">Scopr</a> · <a href="https://github.com/markovskisystems/tripwr">Tripwr</a> · Witnesr · <a href="commercial.html">Commercial licensing</a> (BSL 1.1).</p></footer></div>
 <script>
 const LEVELS=[
@@ -160,9 +160,9 @@ function wReplay(){if(!wChain.length){wSay(false,"Seal the record first, then re
  const r=wCheck();const lines=wChain.map(e=>`#${e.seq} [${e.kind}] ${e.summary}`).join("<br>");
  wSay(r.ok,`<b>▶️ Replay of job-1</b> (from the ledger alone):<br>${lines}<br>${r.ok?"✅ Chain valid — this timeline is trustworthy.":"🚨 Chain INVALID ("+r.reason+") — do not trust this timeline."}`);}
 async function wCopyPack(){if(!wChain.length){wSay(false,"Seal the record first — there is no pack to copy yet.");return;}
- const pack=JSON.stringify({product:"Witnesr (demo)",suite:"v4 preview",entries:wChain,tip:wChain[wChain.length-1].hash},null,2);
+ const pack=JSON.stringify({product:"Witnesr (demo)",suite:"v4",entries:wChain,tip:wChain[wChain.length-1].hash},null,2);
  try{await navigator.clipboard.writeText(pack);wSay(true,"📋 <b>Evidence pack copied.</b> Paste it anywhere — in production Witnesr this pack carries Ed25519 signatures and verifies offline with the public key.");}
- catch(e){wSay(true,"Clipboard blocked in this preview — here is the pack:<br><code>"+pack.replace(/</g,"&lt;").slice(0,600)+"…</code>");}}
+ catch(e){wSay(true,"Clipboard blocked here — here is the pack:<br><code>"+pack.replace(/</g,"&lt;").slice(0,600)+"…</code>");}}
 wSeal();
 </script>
 </body></html>
