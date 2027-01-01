@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);line-height:1.8;paddin
 <div class="wstatus" id="wStatus" role="status"></div>
 <p class="note">Tamper attempts caught: <b id="wCaught">0</b> · Honest label: this demo computes a real SHA-256 hash chain in your browser, but the record is simulated. Production Witnesr adds Ed25519 signatures so packs verify with a public key — neither owner can rewrite history after a turf war.</p>
 </div>
-<p class="note" style="text-align:center;margin-top:24px">41 tests · offline pack verification · <a href="https://github.com/markovskisystems/witnesr">github.com/markovskisystems/witnesr</a></p>
+<p class="note" style="text-align:center;margin-top:24px">90 tests · offline pack verification · <a href="https://github.com/markovskisystems/witnesr">github.com/markovskisystems/witnesr</a></p>
 </section>
 
 <section class="center">
@@ -136,7 +136,7 @@ const W_SEED=[
  {kind:"claim_conflict",summary:"agent-go (Team B) claims repo:api/main.py — stop_and_ask",data:{contract:"job-1",agent:"agent-go",owner:"team-b",resource:"repo:api/main.py",verdict:"stop_and_ask"}},
  {kind:"verdict",summary:"agent-rust claims “done” — PR closed unmerged → FALSE",data:{contract:"job-1",agent:"agent-rust",result:"FALSE",check:"github_pr merged = false"}}];
 let wChain=[],wCaught=0,wTampered=false;
-function wCanonical(e){return JSON.stringify({seq:e.seq,kind:e.kind,data:e.data,prev:e.prev});}
+function wCanonical(e){return JSON.stringify({seq:e.seq,kind:e.kind,summary:e.summary,data:e.data,prev:e.prev});}
 function wSeal(){let prev=W_GENESIS;wChain=W_SEED.map((s,i)=>{const e={seq:i+1,kind:s.kind,summary:s.summary,data:JSON.parse(JSON.stringify(s.data)),prev};e.hash=sha256(prev+wCanonical(e));prev=e.hash;return e;});wTampered=false;wRender();wSay(true,"🔏 <b>Record sealed.</b> 4 entries hash-chained. Now try to rewrite history — flip, delete, or reorder — then hit Verify.");}
 function wRender(badSeq){document.getElementById('wEntries').innerHTML=wChain.map(e=>`<div class="wentry${e.seq===badSeq?' bad':''}"><b>#${e.seq} ${e.kind}</b> — ${e.summary}<br><code>hash ${e.hash.slice(0,16)}… · prev ${e.prev.slice(0,16)}…</code></div>`).join("")||"<p style='color:var(--grey)'>No record yet — seal one.</p>";document.getElementById('wCaught').textContent=wCaught;}
 function wSay(ok,html){const s=document.getElementById('wStatus');s.className='wstatus '+(ok?'ok':'bad');s.innerHTML=html;}
@@ -160,7 +160,7 @@ function wReplay(){if(!wChain.length){wSay(false,"Seal the record first, then re
  const r=wCheck();const lines=wChain.map(e=>`#${e.seq} [${e.kind}] ${e.summary}`).join("<br>");
  wSay(r.ok,`<b>▶️ Replay of job-1</b> (from the ledger alone):<br>${lines}<br>${r.ok?"✅ Chain valid — this timeline is trustworthy.":"🚨 Chain INVALID ("+r.reason+") — do not trust this timeline."}`);}
 async function wCopyPack(){if(!wChain.length){wSay(false,"Seal the record first — there is no pack to copy yet.");return;}
- const pack=JSON.stringify({product:"Witnesr (demo)",suite:"v4",entries:wChain,tip:wChain[wChain.length-1].hash},null,2);
+ const pack=JSON.stringify({product:"Witnesr (demo)",suite:"v4.3",entries:wChain,tip:wChain[wChain.length-1].hash},null,2);
  try{await navigator.clipboard.writeText(pack);wSay(true,"📋 <b>Evidence pack copied.</b> Paste it anywhere — in production Witnesr this pack carries Ed25519 signatures and verifies offline with the public key.");}
  catch(e){wSay(true,"Clipboard blocked here — here is the pack:<br><code>"+pack.replace(/</g,"&lt;").slice(0,600)+"…</code>");}}
 wSeal();
