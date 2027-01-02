@@ -3,7 +3,7 @@
 One umbrella, separate products. Each product keeps its own repository,
 licence and releases so future products slot in cleanly.
 
-**Suite v4.8 — one version for the whole suite.**
+**Suite v4.9 — one version for the whole suite.**
 
 Versioning rule (1 Jan 2027): Markovski Systems versions the *suite*,
 not individual products. Scopr, Tripwr, Witnesr and the Demo always carry the
@@ -15,10 +15,10 @@ changelogs; the public version is the suite version.
 
 | Product | Role | Repo | Version |
 |---|---|---|---|
-| Scopr | Authorize — authority & claims | markovskisystems/scopr | Suite v4.8 |
-| Tripwr | Observe + Detect — detection & auto-revoke | markovskisystems/tripwr | Suite v4.8 |
-| Witnesr | Prove — evidence layer | markovskisystems/witnesr | Suite v4.8 |
-| Demo / site | Show — Apple-style product site: Home + Scopr/Tripwr/Witnesr pages + real-data replay | markovskisystems.github.io | Suite v4.8 |
+| Scopr | Authorize — authority & claims | markovskisystems/scopr | Suite v4.9 |
+| Tripwr | Observe + Detect — detection & auto-revoke | markovskisystems/tripwr | Suite v4.9 |
+| Witnesr | Prove — evidence layer | markovskisystems/witnesr | Suite v4.9 |
+| Demo / site | Show — Apple-style product site: Home + Scopr/Tripwr/Witnesr pages + real-data replay | markovskisystems.github.io | Suite v4.9 |
 
 Rules: incremental upgrades stay on the current line; a new major
 version is reserved for something big, decided by Aleksandar.
